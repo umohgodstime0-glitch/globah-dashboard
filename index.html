@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyBolt - Global & Community Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00f7ff;
+            --secondary: #ff00c8;
+            --accent: #00ff9d;
+            --dark: #0a0a1a;
+            --darker: #050510;
+            --light: #e0f8ff;
+            --glass: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --neon-glow: 0 0 10px var(--primary), 0 0 20px var(--primary), 0 0 40px var(--primary);
+            --neon-glow-secondary: 0 0 10px var(--secondary), 0 0 20px var(--secondary), 0 0 40px var(--secondary);
+            --neon-glow-accent: 0 0 10px var(--accent), 0 0 20px var(--accent), 0 0 40px var(--accent);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(0, 247, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 0, 200, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(0, 255, 157, 0.05) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(10, 10, 26, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-shadow: var(--neon-glow);
+        }
+
+        .logo i {
+            font-size: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary);
+            text-shadow: var(--neon-glow);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+            box-shadow: var(--neon-glow);
+        }
+
+        nav a:hover::after, nav a.active::after {
+            width: 100%;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            color: var(--dark);
+            box-shadow: var(--neon-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 15px var(--primary), 0 0 30px var(--primary);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--light);
+            border: 1px solid var(--primary);
+            box-shadow: var(--neon-glow);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 247, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Page Sections */
+        .page {
+            display: none;
+            padding: 40px 0;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: var(--neon-glow);
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: rgba(224, 248, 255, 0.7);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Glassmorphism Cards */
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            margin-bottom: 20px;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3), var(--neon-glow);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-shadow: var(--neon-glow);
+        }
+
+        /* Grid Layouts */
+        .grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .grid-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        /* Dashboard */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 10px 0;
+            color: var(--accent);
+            text-shadow: var(--neon-glow-accent);
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: rgba(224, 248, 255, 0.7);
+        }
+
+        .world-map {
+            height: 400px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-point {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: var(--neon-glow);
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* Leaderboard */
+        .leaderboard-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .leaderboard-table th, .leaderboard-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .leaderboard-table th {
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .leaderboard-table th:hover {
+            background: rgba(0, 247, 255, 0.1);
+        }
+
+        .leaderboard-table tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .country-flag {
+            width: 30px;
+            height: 20px;
+            border-radius: 3px;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        /* Profile Cards */
+        .profile-card {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            border: 2px solid var(--primary);
+            box-shadow: var(--neon-glow);
+            overflow: hidden;
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .profile-country {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            color: rgba(224, 248, 255, 0.7);
+            margin-bottom: 10px;
+        }
+
+        .profile-level {
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(0, 255, 157, 0.2);
+            border-radius: 15px;
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .badge-container {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin: 10px 0;
+        }
+
+        .badge {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: var(--dark);
+        }
+
+        /* Chat UI */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 500px;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 15px;
+            max-width: 80%;
+            position: relative;
+        }
+
+        .message.received {
+            background: rgba(0, 247, 255, 0.1);
+            border-bottom-left-radius: 0;
+            align-self: flex-start;
+        }
+
+        .message.sent {
+            background: rgba(255, 0, 200, 0.1);
+            border-bottom-right-radius: 0;
+            align-self: flex-end;
+            margin-left: auto;
+        }
+
+        .message-sender {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+
+        .message-time {
+            font-size: 0.7rem;
+            color: rgba(224, 248, 255, 0.5);
+            text-align: right;
+            margin-top: 5px;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border-radius: 25px;
+            border: 1px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--light);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .chat-input input:focus {
+            border-color: var(--primary);
+            box-shadow: var(--neon-glow);
+        }
+
+        .emoji-btn, .send-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: var(--light);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .emoji-btn:hover, .send-btn:hover {
+            background: rgba(0, 247, 255, 0.1);
+            box-shadow: var(--neon-glow);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--dark);
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 0 50px rgba(0, 247, 255, 0.3);
+            animation: modalAppear 0.3s ease;
+        }
+
+        @keyframes modalAppear {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-shadow: var(--neon-glow);
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--primary);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .grid-4 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .grid-2, .grid-3, .grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--dark);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+                border-top: 1px solid var(--glass-border);
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .user-actions {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .grid-2, .grid-3, .grid-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Dark/Light Mode */
+        body.light-mode {
+            --dark: #f0f8ff;
+            --darker: #e0f0ff;
+            --light: #0a0a1a;
+            --glass: rgba(0, 0, 0, 0.08);
+            --glass-border: rgba(0, 0, 0, 0.12);
+        }
+
+        .theme-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 100;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(30deg);
+            box-shadow: var(--neon-glow);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: var(--dark);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 3000;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.active {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            border-left: 5px solid var(--accent);
+        }
+
+        .notification.error {
+            border-left: 5px solid var(--secondary);
+        }
+
+        .notification.info {
+            border-left: 5px solid var(--primary);
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            top: 0;
+            opacity: 0;
+            z-index: 2000;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                opacity: 1;
+                top: -100px;
+                transform: rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                top: 100vh;
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-bolt"></i>
+                    <span>StudyBolt</span>
+                </div>
+                
+                <nav>
+                    <ul id="nav-menu">
+                        <li><a href="#" class="nav-link active" data-page="dashboard">Dashboard</a></li>
+                        <li><a href="#" class="nav-link" data-page="leaderboard">Leaderboard</a></li>
+                        <li><a href="#" class="nav-link" data-page="profiles">Profiles</a></li>
+                        <li><a href="#" class="nav-link" data-page="study-groups">Study Groups</a></li>
+                        <li><a href="#" class="nav-link" data-page="chat">Global Chat</a></li>
+                        <li><a href="#" class="nav-link" data-page="help-center">Help Center</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="user-actions">
+                    <button class="btn btn-secondary"><i class="fas fa-bell"></i></button>
+                    <button class="btn btn-primary"><i class="fas fa-user"></i> My Profile</button>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Dashboard Page -->
+        <section id="dashboard" class="page active">
+            <div class="page-header">
+                <h1 class="page-title">Global Dashboard</h1>
+                <p class="page-subtitle">Connect with learners worldwide, track global stats, and join the community</p>
+            </div>
+            
+            <div class="stats-container">
+                <div class="card stat-card">
+                    <i class="fas fa-users" style="font-size: 2rem; color: var(--primary);"></i>
+                    <div class="stat-value" id="student-counter">8,742,109</div>
+                    <div class="stat-label">Students Worldwide</div>
+                </div>
+                
+                <div class="card stat-card">
+                    <i class="fas fa-globe" style="font-size: 2rem; color: var(--accent);"></i>
+                    <div class="stat-value" id="online-counter">124,583</div>
+                    <div class="stat-label">Live Online Now</div>
+                </div>
+                
+                <div class="card stat-card">
+                    <i class="fas fa-trophy" style="font-size: 2rem; color: var(--secondary);"></i>
+                    <div class="stat-value" id="achievement-counter">3,892,441</div>
+                    <div class="stat-label">Community Achievements</div>
+                </div>
+                
+                <div class="card stat-card">
+                    <i class="fas fa-book" style="font-size: 2rem; color: var(--primary);"></i>
+                    <div class="stat-value" id="subject-counter">1,247</div>
+                    <div class="stat-label">Active Subjects</div>
+                </div>
+            </div>
+            
+            <div class="grid grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Top Trending Subjects</h3>
+                    </div>
+                    <div id="trending-subjects">
+                        <div class="trending-item" style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--glass-border);">
+                            <span>Artificial Intelligence</span>
+                            <span style="color: var(--accent);">+24%</span>
+                        </div>
+                        <div class="trending-item" style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--glass-border);">
+                            <span>Data Science</span>
+                            <span style="color: var(--accent);">+18%</span>
+                        </div>
+                        <div class="trending-item" style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--glass-border);">
+                            <span>Web Development</span>
+                            <span style="color: var(--accent);">+15%</span>
+                        </div>
+                        <div class="trending-item" style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--glass-border);">
+                            <span>Digital Marketing</span>
+                            <span style="color: var(--accent);">+12%</span>
+                        </div>
+                        <div class="trending-item" style="display: flex; justify-content: space-between; padding: 10px 0;">
+                            <span>Blockchain Technology</span>
+                            <span style="color: var(--accent);">+9%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Recent Community Achievements</h3>
+                    </div>
+                    <div id="achievements-list">
+                        <div class="achievement-item" style="padding: 10px 0; border-bottom: 1px solid var(--glass-border);">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <div class="badge" style="background: gold;"><i class="fas fa-crown"></i></div>
+                                <span>Maria from Brazil reached Level 50</span>
+                            </div>
+                            <div style="font-size: 0.8rem; color: rgba(224, 248, 255, 0.7); margin-top: 5px;">2 hours ago</div>
+                        </div>
+                        <div class="achievement-item" style="padding: 10px 0; border-bottom: 1px solid var(--glass-border);">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <div class="badge" style="background: silver;"><i class="fas fa-medal"></i></div>
+                                <span>Study Group "Code Masters" completed 1000 hours</span>
+                            </div>
+                            <div style="font-size: 0.8rem; color: rgba(224, 248, 255, 0.7); margin-top: 5px;">5 hours ago</div>
+                        </div>
+                        <div class="achievement-item" style="padding: 10px 0; border-bottom: 1px solid var(--glass-border);">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <div class="badge" style="background: #cd7f32;"><i class="fas fa-award"></i></div>
+                                <span>Global Quiz Battle record: 2500 participants</span>
+                            </div>
+                            <div style="font-size: 0.8rem; color: rgba(224, 248, 255, 0.7); margin-top: 5px;">Yesterday</div>
+                        </div>
+                        <div class="achievement-item" style="padding: 10px 0;">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <div class="badge"><i class="fas fa-star"></i></div>
+                                <span>100,000 flashcards shared in Public Library</span>
+                            </div>
+                            <div style="font-size: 0.8rem; color: rgba(224, 248, 255, 0.7); margin-top: 5px;">2 days ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Global Study Activity Map</h3>
+                </div>
+                <div class="world-map" id="world-map">
+                    <!-- Map points will be added via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Leaderboard Page -->
+        <section id="leaderboard" class="page">
+            <div class="page-header">
+                <h1 class="page-title">Country Leaderboard</h1>
+                <p class="page-subtitle">See which countries are leading in study performance, hours, and projects</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Global Rankings</h3>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" placeholder="Search country..." style="padding: 8px 15px; border-radius: 20px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.3); color: var(--light);">
+                        <select style="padding: 8px 15px; border-radius: 20px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.3); color: var(--light);">
+                            <option>Sort by: Quiz Performance</option>
+                            <option>Sort by: Study Hours</option>
+                            <option>Sort by: Projects Completed</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Country</th>
+                            <th>Quiz Performance</th>
+                            <th>Study Hours</th>
+                            <th>Projects</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body">
+                        <!-- Leaderboard data will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Profiles Page -->
+        <section id="profiles" class="page">
+            <div class="page-header">
+                <h1 class="page-title">Global Student Profiles</h1>
+                <p class="page-subtitle">Connect with learners from around the world</p>
+            </div>
+            
+            <div class="grid grid-4" id="profiles-container">
+                <!-- Profile cards will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Study Groups Page -->
+        <section id="study-groups" class="page">
+            <div class="page-header">
+                <h1 class="page-title">International Study Groups</h1>
+                <p class="page-subtitle">Join or create study groups with students worldwide</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Available Study Groups</h3>
+                    <button class="btn btn-primary"><i class="fas fa-plus"></i> Create Group</button>
+                </div>
+                
+                <div class="grid grid-3" id="study-groups-container">
+                    <!-- Study groups will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Global Chat Page -->
+        <section id="chat" class="page">
+            <div class="page-header">
+                <h1 class="page-title">Global Chat Room</h1>
+                <p class="page-subtitle">Connect with students from around the world in real-time</p>
+            </div>
+            
+            <div class="card">
+                <div class="chat-container">
+                    <div class="chat-messages" id="chat-messages">
+                        <!-- Chat messages will be populated by JavaScript -->
+                    </div>
+                    
+                    <div class="chat-input">
+                        <input type="text" id="chat-input" placeholder="Type your message...">
+                        <button class="emoji-btn" id="emoji-btn"><i class="far fa-smile"></i></button>
+                        <button class="send-btn" id="send-btn"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Help Center Page -->
+        <section id="help-center" class="page">
+            <div class="page-header">
+                <h1 class="page-title">Community Help Center</h1>
+                <p class="page-subtitle">Get help from the global student community</p>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Recent Questions</h3>
+                    <button class="btn btn-primary"><i class="fas fa-question-circle"></i> Ask Question</button>
+                </div>
+                
+                <div id="questions-list">
+                    <!-- Questions will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Theme Toggle -->
+    <div class="theme-toggle" id="theme-toggle">
+        <i class="fas fa-moon"></i>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <div id="notification-message">Notification message</div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal" id="profile-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Student Profile</h3>
+                <button class="modal-close" id="profile-modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="profile-modal-body">
+                <!-- Profile content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
+        const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        const themeToggle = document.getElementById('theme-toggle');
+        const notification = document.getElementById('notification');
+        const profileModal = document.getElementById('profile-modal');
+        const profileModalClose = document.getElementById('profile-modal-close');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+        const sendBtn = document.getElementById('send-btn');
+        const emojiBtn = document.getElementById('emoji-btn');
+        const leaderboardBody = document.getElementById('leaderboard-body');
+        const profilesContainer = document.getElementById('profiles-container');
+        const studyGroupsContainer = document.getElementById('study-groups-container');
+        const questionsList = document.getElementById('questions-list');
+        const worldMap = document.getElementById('world-map');
+
+        // Initialize counters with animation
+        function animateCounter(element, finalValue, duration = 2000) {
+            let start = 0;
+            const increment = finalValue / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= finalValue) {
+                    element.textContent = finalValue.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start).toLocaleString();
+                }
+            }, 16);
+        }
+
+        // Initialize the application
+        function init() {
+            // Animate counters on dashboard
+            animateCounter(document.getElementById('student-counter'), 8742109);
+            animateCounter(document.getElementById('online-counter'), 124583);
+            animateCounter(document.getElementById('achievement-counter'), 3892441);
+            animateCounter(document.getElementById('subject-counter'), 1247);
+
+            // Create world map points
+            createMapPoints();
+
+            // Populate leaderboard
+            populateLeaderboard();
+
+            // Populate profiles
+            populateProfiles();
+
+            // Populate study groups
+            populateStudyGroups();
+
+            // Populate questions
+            populateQuestions();
+
+            // Load chat history
+            loadChatHistory();
+
+            // Set up event listeners
+            setupEventListeners();
+        }
+
+        // Create animated points on world map
+        function createMapPoints() {
+            const points = [
+                { top: '30%', left: '15%' }, // North America
+                { top: '40%', left: '25%' }, // North America
+                { top: '50%', left: '20%' }, // South America
+                { top: '25%', left: '50%' }, // Europe
+                { top: '35%', left: '55%' }, // Europe
+                { top: '45%', left: '50%' }, // Africa
+                { top: '30%', left: '75%' }, // Asia
+                { top: '40%', left: '80%' }, // Asia
+                { top: '50%', left: '85%' }, // Asia
+                { top: '65%', left: '75%' }, // Australia
+            ];
+
+            points.forEach(point => {
+                const mapPoint = document.createElement('div');
+                mapPoint.className = 'map-point';
+                mapPoint.style.top = point.top;
+                mapPoint.style.left = point.left;
+                // Randomize animation delay for more natural effect
+                mapPoint.style.animationDelay = `${Math.random() * 2}s`;
+                worldMap.appendChild(mapPoint);
+            });
+        }
+
+        // Populate leaderboard with sample data
+        function populateLeaderboard() {
+            const countries = [
+                { name: 'United States', flag: '🇺🇸', quiz: 92, hours: 15420, projects: 8421 },
+                { name: 'India', flag: '🇮🇳', quiz: 88, hours: 18250, projects: 9210 },
+                { name: 'Brazil', flag: '🇧🇷', quiz: 85, hours: 12450, projects: 6542 },
+                { name: 'Germany', flag: '🇩🇪', quiz: 90, hours: 11230, projects: 7321 },
+                { name: 'Japan', flag: '🇯🇵', quiz: 89, hours: 13210, projects: 8124 },
+                { name: 'United Kingdom', flag: '🇬🇧', quiz: 87, hours: 10240, projects: 6210 },
+                { name: 'Canada', flag: '🇨🇦', quiz: 86, hours: 9420, projects: 5321 },
+                { name: 'Australia', flag: '🇦🇺', quiz: 84, hours: 8720, projects: 4210 },
+                { name: 'France', flag: '🇫🇷', quiz: 83, hours: 9540, projects: 5124 },
+                { name: 'South Korea', flag: '🇰🇷', quiz: 91, hours: 12420, projects: 7321 },
+            ];
+
+            leaderboardBody.innerHTML = '';
+            countries.forEach((country, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td><span style="font-size: 1.5rem;">${country.flag}</span> ${country.name}</td>
+                    <td>${country.quiz}%</td>
+                    <td>${country.hours.toLocaleString()}</td>
+                    <td>${country.projects.toLocaleString()}</td>
+                `;
+                leaderboardBody.appendChild(row);
+            });
+        }
+
+        // Populate profiles with sample data
+        function populateProfiles() {
+            const profiles = [
+                { name: 'Alex Chen', country: 'Taiwan', level: 42, badges: 18, avatar: '👨‍💻' },
+                { name: 'Sofia Rodriguez', country: 'Mexico', level: 38, badges: 15, avatar: '👩‍🎓' },
+                { name: 'James Wilson', country: 'USA', level: 45, badges: 22, avatar: '👨‍🔬' },
+                { name: 'Priya Patel', country: 'India', level: 51, badges: 27, avatar: '👩‍💼' },
+                { name: 'Luca Bianchi', country: 'Italy', level: 33, badges: 12, avatar: '👨‍🍳' },
+                { name: 'Yuki Tanaka', country: 'Japan', level: 47, badges: 20, avatar: '👩‍🎨' },
+                { name: 'Mohammed Al-Fayed', country: 'Egypt', level: 29, badges: 10, avatar: '👨‍🏫' },
+                { name: 'Emma Johnson', country: 'UK', level: 40, badges: 17, avatar: '👩‍⚕️' },
+            ];
+
+            profilesContainer.innerHTML = '';
+            profiles.forEach(profile => {
+                const profileCard = document.createElement('div');
+                profileCard.className = 'card profile-card';
+                profileCard.innerHTML = `
+                    <div class="profile-avatar">
+                        <span style="font-size: 3rem;">${profile.avatar}</span>
+                    </div>
+                    <div class="profile-name">${profile.name}</div>
+                    <div class="profile-country">
+                        <span>${profile.country}</span>
+                    </div>
+                    <div class="profile-level">Level ${profile.level}</div>
+                    <div class="badge-container">
+                        ${'<div class="badge"><i class="fas fa-star"></i></div>'.repeat(profile.badges)}
+                    </div>
+                    <button class="btn btn-secondary view-profile-btn" style="margin-top: 15px;">View Profile</button>
+                `;
+                profilesContainer.appendChild(profileCard);
+            });
+
+            // Add event listeners to view profile buttons
+            document.querySelectorAll('.view-profile-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const profileCard = this.closest('.profile-card');
+                    const name = profileCard.querySelector('.profile-name').textContent;
+                    const country = profileCard.querySelector('.profile-country span').textContent;
+                    const level = profileCard.querySelector('.profile-level').textContent;
+                    const badges = profileCard.querySelectorAll('.badge').length;
+                    
+                    openProfileModal({ name, country, level, badges, avatar: profileCard.querySelector('.profile-avatar span').textContent });
+                });
+            });
+        }
+
+        // Populate study groups with sample data
+        function populateStudyGroups() {
+            const groups = [
+                { name: 'Code Masters', members: 42, subject: 'Programming', activity: 'High' },
+                { name: 'Math Wizards', members: 28, subject: 'Mathematics', activity: 'Medium' },
+                { name: 'Science Explorers', members: 35, subject: 'Science', activity: 'High' },
+                { name: 'Language Learners', members: 51, subject: 'Languages', activity: 'Very High' },
+                { name: 'History Buffs', members: 19, subject: 'History', activity: 'Low' },
+                { name: 'Art & Design', members: 24, subject: 'Arts', activity: 'Medium' },
+            ];
+
+            studyGroupsContainer.innerHTML = '';
+            groups.forEach(group => {
+                const groupCard = document.createElement('div');
+                groupCard.className = 'card';
+                groupCard.innerHTML = `
+                    <h4 style="margin-bottom: 10px;">${group.name}</h4>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                        <span>Members: ${group.members}</span>
+                        <span style="color: ${getActivityColor(group.activity)}">${group.activity} Activity</span>
+                    </div>
+                    <div style="margin-bottom: 15px;">Subject: ${group.subject}</div>
+                    <button class="btn btn-primary" style="width: 100%;">Join Group</button>
+                `;
+                studyGroupsContainer.appendChild(groupCard);
+            });
+        }
+
+        // Get color based on activity level
+        function getActivityColor(activity) {
+            switch(activity) {
+                case 'Very High': return 'var(--accent)';
+                case 'High': return 'var(--primary)';
+                case 'Medium': return 'gold';
+                case 'Low': return 'orange';
+                default: return 'var(--light)';
+            }
+        }
+
+        // Populate questions with sample data
+        function populateQuestions() {
+            const questions = [
+                { title: 'How to solve this calculus problem?', author: 'MathStudent22', votes: 24, answers: 7, solved: true },
+                { title: 'Best resources for learning Python?', author: 'CodeNewbie', votes: 18, answers: 12, solved: false },
+                { title: 'Help with French conjugation', author: 'LanguageLearner', votes: 12, answers: 5, solved: false },
+                { title: 'Chemistry lab report template', author: 'ScienceGeek', votes: 9, answers: 3, solved: true },
+                { title: 'History essay structure tips', author: 'HistoryBuff', votes: 7, answers: 4, solved: false },
+            ];
+
+            questionsList.innerHTML = '';
+            questions.forEach(question => {
+                const questionItem = document.createElement('div');
+                questionItem.className = 'card';
+                questionItem.style.marginBottom = '15px';
+                questionItem.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <div style="flex: 1;">
+                            <h4 style="margin-bottom: 10px;">${question.title}</h4>
+                            <div style="font-size: 0.9rem; color: rgba(224, 248, 255, 0.7); margin-bottom: 10px;">
+                                Asked by ${question.author}
+                            </div>
+                            <div style="display: flex; gap: 15px;">
+                                <span><i class="fas fa-arrow-up"></i> ${question.votes} votes</span>
+                                <span><i class="fas fa-comment"></i> ${question.answers} answers</span>
+                            </div>
+                        </div>
+                        <div>
+                            ${question.solved ? 
+                                '<span style="background: var(--accent); color: var(--dark); padding: 5px 10px; border-radius: 15px; font-size: 0.8rem;"><i class="fas fa-check"></i> Solved</span>' : 
+                                '<button class="btn btn-secondary">Answer</button>'
+                            }
+                        </div>
+                    </div>
+                `;
+                questionsList.appendChild(questionItem);
+            });
+        }
+
+        // Load chat history from localStorage or initialize with sample messages
+        function loadChatHistory() {
+            let messages = JSON.parse(localStorage.getItem('studybolt-chat')) || [
+                { sender: 'System', text: 'Welcome to Global Chat! Connect with students worldwide.', time: '10:00 AM', type: 'received' },
+                { sender: 'Maria (Brazil)', text: 'Hello everyone! Anyone studying for the computer science exam?', time: '10:05 AM', type: 'received' },
+                { sender: 'You', text: 'Hi Maria! Yes, I am. Which topics are you focusing on?', time: '10:07 AM', type: 'sent' },
+                { sender: 'Kenji (Japan)', text: 'I can help with algorithms if anyone needs assistance!', time: '10:10 AM', type: 'received' },
+            ];
+
+            chatMessages.innerHTML = '';
+            messages.forEach(message => {
+                addMessageToChat(message.sender, message.text, message.time, message.type);
+            });
+
+            // Save to localStorage
+            localStorage.setItem('studybolt-chat', JSON.stringify(messages));
+        }
+
+        // Add a message to the chat
+        function addMessageToChat(sender, text, time, type) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            messageDiv.innerHTML = `
+                <div class="message-sender">${sender}</div>
+                <div class="message-text">${text}</div>
+                <div class="message-time">${time}</div>
+            `;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Open profile modal
+        function openProfileModal(profile) {
+            const modalBody = document.getElementById('profile-modal-body');
+            modalBody.innerHTML = `
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <div style="font-size: 4rem; margin-bottom: 10px;">${profile.avatar}</div>
+                    <h3 style="margin-bottom: 5px;">${profile.name}</h3>
+                    <div style="color: rgba(224, 248, 255, 0.7); margin-bottom: 15px;">${profile.country}</div>
+                    <div class="profile-level" style="display: inline-block;">${profile.level}</div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                    <div class="card" style="text-align: center;">
+                        <div style="font-size: 1.5rem; color: var(--primary);">${profile.badges}</div>
+                        <div>Badges</div>
+                    </div>
+                    <div class="card" style="text-align: center;">
+                        <div style="font-size: 1.5rem; color: var(--accent);">${Math.floor(profile.level * 12.5)}</div>
+                        <div>Study Hours</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h4 style="margin-bottom: 10px;">Recent Activity</h4>
+                    <ul style="padding-left: 20px;">
+                        <li>Completed "Advanced JavaScript" course</li>
+                        <li>Joined "Web Developers" study group</li>
+                        <li>Helped 3 students in Community Help</li>
+                        <li>Earned "Quiz Master" badge</li>
+                    </ul>
+                </div>
+                
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button class="btn btn-primary" style="flex: 1;"><i class="fas fa-comment"></i> Send Message</button>
+                    <button class="btn btn-secondary" style="flex: 1;"><i class="fas fa-user-plus"></i> Follow</button>
+                </div>
+            `;
+            
+            profileModal.classList.add('active');
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            const notificationMessage = document.getElementById('notification-message');
+            
+            notificationMessage.textContent = message;
+            notification.className = `notification ${type} active`;
+            
+            setTimeout(() => {
+                notification.classList.remove('active');
+            }, 3000);
+        }
+
+        // Create confetti effect
+        function createConfetti() {
+            const colors = ['var(--primary)', 'var(--secondary)', 'var(--accent)', 'gold', 'white'];
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = `${Math.random() * 100}vw`;
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animation = `confettiFall ${Math.random() * 3 + 2}s linear forwards`;
+                confetti.style.animationDelay = `${Math.random() * 2}s`;
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+
+        // Set up all event listeners
+        function setupEventListeners() {
+            // Navigation
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetPage = this.getAttribute('data-page');
+                    
+                    // Update active nav link
+                    navLinks.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show target page
+                    pages.forEach(page => page.classList.remove('active'));
+                    document.getElementById(targetPage).classList.add('active');
+                    
+                    // Close mobile menu if open
+                    navMenu.classList.remove('active');
+                });
+            });
+
+            // Mobile menu toggle
+            mobileMenuToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+            });
+
+            // Theme toggle
+            themeToggle.addEventListener('click', function() {
+                document.body.classList.toggle('light-mode');
+                const icon = this.querySelector('i');
+                if (document.body.classList.contains('light-mode')) {
+                    icon.className = 'fas fa-sun';
+                    showNotification('Light mode activated', 'info');
+                } else {
+                    icon.className = 'fas fa-moon';
+                    showNotification('Dark mode activated', 'info');
+                }
+            });
+
+            // Profile modal close
+            profileModalClose.addEventListener('click', function() {
+                profileModal.classList.remove('active');
+            });
+
+            // Close modal when clicking outside
+            profileModal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            });
+
+            // Chat functionality
+            sendBtn.addEventListener('click', sendMessage);
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+
+            // Emoji button (simulated)
+            emojiBtn.addEventListener('click', function() {
+                showNotification('Emoji picker would open here', 'info');
+            });
+
+            // Simulate achievement for demo purposes
+            setTimeout(() => {
+                showNotification('Congratulations! You earned the "Community Helper" badge!', 'success');
+                createConfetti();
+            }, 5000);
+        }
+
+        // Send chat message
+        function sendMessage() {
+            const messageText = chatInput.value.trim();
+            if (messageText === '') return;
+
+            // Check for bad words (simulated)
+            const badWords = ['stupid', 'idiot', 'hate', 'dumb'];
+            let filteredText = messageText;
+            let hasBadWord = false;
+
+            badWords.forEach(word => {
+                if (messageText.toLowerCase().includes(word)) {
+                    filteredText = filteredText.replace(new RegExp(word, 'gi'), '****');
+                    hasBadWord = true;
+                }
+            });
+
+            if (hasBadWord) {
+                showNotification('Your message was filtered for inappropriate language. Please be respectful.', 'error');
+            }
+
+            // Add message to chat
+            const now = new Date();
+            const timeString = now.getHours() + ':' + (now.getMinutes() < 10 ? '0' : '') + now.getMinutes();
+            addMessageToChat('You', filteredText, timeString, 'sent');
+
+            // Save to localStorage
+            const messages = JSON.parse(localStorage.getItem('studybolt-chat')) || [];
+            messages.push({
+                sender: 'You',
+                text: filteredText,
+                time: timeString,
+                type: 'sent'
+            });
+            localStorage.setItem('studybolt-chat', JSON.stringify(messages));
+
+            // Clear input
+            chatInput.value = '';
+
+            // Simulate reply after a short delay
+            if (!hasBadWord) {
+                setTimeout(() => {
+                    const replies = [
+                        "That's interesting! Can you tell me more?",
+                        "I'm studying that too!",
+                        "Thanks for sharing that information.",
+                        "Does anyone else have thoughts on this?",
+                        "I found a great resource about that recently."
+                    ];
+                    const randomReply = replies[Math.floor(Math.random() * replies.length)];
+                    const randomUser = ['Maria (Brazil)', 'Kenji (Japan)', 'Alex (USA)', 'Sofia (Mexico)'][Math.floor(Math.random() * 4)];
+                    
+                    const replyTime = new Date();
+                    const replyTimeString = replyTime.getHours() + ':' + (replyTime.getMinutes() < 10 ? '0' : '') + replyTime.getMinutes();
+                    
+                    addMessageToChat(randomUser, randomReply, replyTimeString, 'received');
+                    
+                    // Save simulated reply to localStorage
+                    const updatedMessages = JSON.parse(localStorage.getItem('studybolt-chat')) || [];
+                    updatedMessages.push({
+                        sender: randomUser,
+                        text: randomReply,
+                        time: replyTimeString,
+                        type: 'received'
+                    });
+                    localStorage.setItem('studybolt-chat', JSON.stringify(updatedMessages));
+                }, 1000 + Math.random() * 2000);
+            }
+        }
+
+        // Initialize the application when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
